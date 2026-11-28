@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Governed AI Data Quality Studio",
+    "icon": "🛡️",
+    "category": "Data Engineering",
+    "status": "Live Demo",
+    "description": "Governed AI planning, human approval, deterministic data quality execution and quarantine analytics.",
+    "features": ["Databricks DQX", "185,000 synthetic records", "MLflow", "Human approval"],
+    "url": "https://de-copilot-ai-quality-studio.streamlit.app/",
+    "github": "https://github.com/amising6/databricks-ai-engineering-labs"
+  },
+  {
+    "name": "Metadata Intelligence Platform",
+    "icon": "🗄️",
+    "category": "Data Engineering",
+    "status": "Live Demo",
+    "description": "Metadata-driven engineering and source-to-target mapping automation.",
+    "features": ["STTM", "Metadata automation", "Data mapping"],
+    "url": "https://de-copilot-sttm-factory.streamlit.app/"
+  },
+  {
+    "name": "Agentic Opportunity Intelligence",
+    "icon": "🧠",
+    "category": "AI Engineering",
+    "status": "Live Demo",
+    "description": "Agentic orchestration, opportunity analysis and governed decision workflows.",
+    "features": ["Agent orchestration", "Human review", "Decision intelligence"],
+    "url": "https://de-copilot-opportunity-intelligence.streamlit.app/",
+    "github": "https://github.com/amising6/agentic-opportunity-intelligence"
+  },
+  {
+    "name": "Live Opportunity Discovery",
+    "icon": "🔎",
+    "category": "AI Engineering",
+    "status": "Live Demo",
+    "description": "Discover and analyze opportunities from supported public recruitment platforms.",
+    "features": ["Greenhouse", "Lever", "Live discovery"],
+    "url": "https://de-copilot-live-discovery.streamlit.app/",
+    "github": "https://github.com/amising6/agentic-opportunity-intelligence"
+  },
+  {
+    "name": "Agentic SDLC Framework",
+    "icon": "⚙️",
+    "category": "AI Engineering",
+    "status": "Open Source",
+    "description": "An agentic software development lifecycle framework with structured engineering workflows.",
+    "features": ["Agentic SDLC", "Automation", "Engineering governance"],
+    "github": "https://github.com/amising6/agentic-sdlc-framework"
+  },
+  {
+    "name": "AI Engineering Academy",
+    "icon": "🎓",
+    "category": "Learning Academy",
+    "status": "Planned",
+    "description": "A code-first learning platform covering Python, AI engineering, agentic systems and practical projects.",
+    "features": ["Python", "Ollama", "Hands-on projects", "Assessments"]
+  }
+]
