@@ -66,10 +66,25 @@ st.sidebar.markdown(
     unsafe_allow_html=True
 )
 
+navigation_icons = {
+    "Home": "⌂",
+    "All Applications": "▦",
+    "Data Engineering": "▤",
+    "AI Engineering": "✦",
+    "Engineering Labs": "⚗",
+    "Learning Academy": "▣",
+    "Publications": "▧",
+    "Open Source": "⌘",
+    "About": "ⓘ"
+}
+
 page = st.sidebar.radio(
     "Explore the ecosystem",
     pages,
-    key="navigation"
+    key="navigation",
+    format_func=lambda item: (
+        f"{navigation_icons[item]}   {item}"
+    )
 )
 
 st.sidebar.divider()
@@ -198,9 +213,7 @@ if page == "Home":
         <h1>Data Engineering Copilot</h1>
         <h2>AI &amp; Data Engineering Studio</h2>
         <p>
-            Explore intelligent data platforms, governed
-            agentic AI workflows, open-source frameworks
-            and reproducible engineering labs.
+            Interactive applications, intelligent data platforms, agentic AI and reproducible engineering labs.
         </p>
         <p>
             Build. Experiment. Learn. Share.
@@ -530,25 +543,13 @@ st.divider()
 
 st.markdown(
     """
-    <div class="dec-footer">
-        <strong>Data Engineering Copilot</strong>
-        &nbsp; | &nbsp; AI &amp; Data Engineering Studio
+    <div class="dec-footer"
+         style="text-align:center;padding:16px;">
+        <strong>Data Engineering Copilot © 2026</strong>
         <br>
         Build. Experiment. Learn. Share.
         <br>
-        <a href="https://dataengineeringcopilot.com/"
-           target="_blank" rel="noopener noreferrer">
-            Official Website
-        </a>
-        &nbsp; · &nbsp;
-        <a href="https://github.com/amising6"
-           target="_blank" rel="noopener noreferrer">
-            GitHub Portfolio
-        </a>
-        <br>
         Independent engineering and educational initiative.
-        External applications maintain their own execution
-        environments and sessions.
     </div>
     """,
     unsafe_allow_html=True
