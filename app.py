@@ -1,4 +1,8 @@
 import json
+import base64
+import html
+
+# BRAND_REFRESH_V11
 from pathlib import Path
 
 import streamlit as st
@@ -10,45 +14,24 @@ LABS = GITHUB + "/databricks-ai-engineering-labs"
 
 st.set_page_config(
     page_title="Data Engineering Copilot | Engineering Hub",
-    page_icon="🚀",
+    page_icon=str(ROOT / "assets" / "logo.png"),
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-st.markdown("""
-<style>
-.block-container {
-    max-width: 1350px;
-    padding-top: 2rem;
-}
-[data-testid="stMetric"] {
-    background: #F1F5F9;
-    border: 1px solid #E2E8F0;
-    border-radius: 12px;
-    padding: 18px;
-}
-[data-testid="stVerticalBlockBorderWrapper"] {
-    border-radius: 12px;
-}
-.hero {
-    background: linear-gradient(120deg, #0F172A, #1E40AF);
-    padding: 36px;
-    border-radius: 16px;
-    color: white;
-    margin-bottom: 24px;
-}
-.hero h1 {
-    color: white;
-    margin: 0;
-    font-size: 36px;
-}
-.hero p {
-    color: #DBEAFE;
-    font-size: 17px;
-    margin-top: 12px;
-}
-</style>
-""", unsafe_allow_html=True)
+brand_css = (
+    ROOT / "assets" / "brand.css"
+).read_text(encoding="utf-8")
+
+st.markdown(
+    f"<style>{brand_css}</style>",
+    unsafe_allow_html=True
+)
+
+logo_base64 = base64.b64encode(
+    (ROOT / "assets" / "logo.png").read_bytes()
+).decode("ascii")
+
 
 apps = json.loads(
     (ROOT / "apps.json").read_text(encoding="utf-8")
@@ -66,8 +49,22 @@ pages = [
     "About"
 ]
 
-st.sidebar.title("Data Engineering Copilot")
-st.sidebar.caption("AI & Data Engineering Hub")
+st.sidebar.markdown(
+    f"""
+    <div class="dec-brand">
+        <img src="data:image/png;base64,{logo_base64}">
+        <div>
+            <div class="dec-brand-name">
+                Data Engineering<br>Copilot
+            </div>
+            <div class="dec-brand-subtitle">
+                AI &amp; Data Engineering Studio
+            </div>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
 page = st.sidebar.radio(
     "Explore the ecosystem",
@@ -99,23 +96,63 @@ def navigate(target):
 
 
 def render_card(app):
-    with st.container(border=True):
-        st.markdown(
-            f"### {app['icon']} {app['name']}"
-        )
 
-        st.caption(
-            f"{app['category']} · {app['status']}"
+    palette = {
+        "Governed AI Data Quality Studio":
+            ("#2563EB", "#DBEAFE"),
+        "Metadata Intelligence Platform":
+            ("#0D9488", "#CCFBF1"),
+        "Agentic Opportunity Intelligence":
+            ("#7C3AED", "#EDE9FE"),
+        "Live Opportunity Discovery":
+            ("#EA580C", "#FFEDD5"),
+        "Agentic SDLC Framework":
+            ("#4F46E5", "#E0E7FF"),
+        "AI Engineering Academy":
+            ("#0891B2", "#CFFAFE"),
+    }
+
+    color, tint = palette.get(
+        app["name"],
+        ("#2563EB", "#DBEAFE")
+    )
+
+    name = html.escape(app["name"])
+    category = html.escape(app["category"])
+    status = html.escape(app["status"])
+    icon = html.escape(app["icon"])
+
+    with st.container(border=True):
+
+        st.markdown(
+            f"""
+            <div class="dec-card-line"
+                 style="background:{color}"></div>
+
+            <div class="dec-card-header">
+                <div class="dec-card-icon"
+                     style="background:{tint};color:{color}">
+                    {icon}
+                </div>
+                <div>
+                    <div class="dec-card-title">{name}</div>
+                    <div class="dec-card-category">
+                        {category} · {status}
+                    </div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True
         )
 
         st.write(app["description"])
 
-        st.markdown(
-            " · ".join(
-                f"`{feature}`"
-                for feature in app["features"]
-            )
+        tags = "".join(
+            f'<span class="dec-tag">{html.escape(feature)}</span>'
+            for feature in app["features"]
         )
+
+        st.markdown(tags, unsafe_allow_html=True)
 
         if app.get("url"):
             st.link_button(
@@ -155,10 +192,20 @@ if page == "Home":
 
     st.markdown("""
     <div class="hero">
+        <div class="hero-kicker">
+            OPEN ENGINEERING ECOSYSTEM
+        </div>
         <h1>Data Engineering Copilot</h1>
-        <p>Explore AI engineering, intelligent data platforms,
-        open-source frameworks and reproducible engineering labs.</p>
-        <p>Build. Experiment. Learn. Share.</p>
+        <h2>AI &amp; Data Engineering Studio</h2>
+        <p>
+            Explore intelligent data platforms, governed
+            agentic AI workflows, open-source frameworks
+            and reproducible engineering labs.
+        </p>
+        <p>
+            Build. Experiment. Learn. Share.
+        </p>
+        <div class="hero-rule"></div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -481,9 +528,28 @@ elif page == "About":
 
 st.divider()
 
-st.caption(
-    "Data Engineering Copilot © 2026 | "
-    "Independent engineering and educational initiative. "
-    "External applications maintain their own sessions "
-    "and execution environments."
+st.markdown(
+    """
+    <div class="dec-footer">
+        <strong>Data Engineering Copilot</strong>
+        &nbsp; | &nbsp; AI &amp; Data Engineering Studio
+        <br>
+        Build. Experiment. Learn. Share.
+        <br>
+        <a href="https://dataengineeringcopilot.com/"
+           target="_blank" rel="noopener noreferrer">
+            Official Website
+        </a>
+        &nbsp; · &nbsp;
+        <a href="https://github.com/amising6"
+           target="_blank" rel="noopener noreferrer">
+            GitHub Portfolio
+        </a>
+        <br>
+        Independent engineering and educational initiative.
+        External applications maintain their own execution
+        environments and sessions.
+    </div>
+    """,
+    unsafe_allow_html=True
 )
