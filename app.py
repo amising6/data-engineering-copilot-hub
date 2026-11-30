@@ -113,6 +113,9 @@ def navigate(target):
 def render_card(app):
 
     palette = {
+        "Supply Chain Intelligence Copilot":
+            ("#0369A1", "#E0F2FE"),
+
         "Governed AI Data Quality Studio":
             ("#2563EB", "#DBEAFE"),
         "Metadata Intelligence Platform":
@@ -460,6 +463,32 @@ elif page == "Publications":
         WEBSITE + "agentic-ai"
     )
 
+
+    with st.container(border=True):
+        st.subheader(
+            "Building a Governed Enterprise AI Copilot"
+        )
+        st.caption(
+            "Forward Deployed Engineering | "
+            "MCP | LangGraph | Ollama | MLflow"
+        )
+        st.write(
+            "A hands-on engineering experiment exploring "
+            "enterprise integration, model evaluation, "
+            "deterministic governance and human approval."
+        )
+        st.link_button(
+            "Read LinkedIn Article",
+            "https://www.linkedin.com/pulse/building-governed-enterprise-ai-copilot-hands-on-fde-experiment-amit-3sd7c/",
+            type="primary",
+            use_container_width=True
+        )
+        st.link_button(
+            "Launch Supply Chain Copilot",
+            "https://de-copilot-supply-chain.streamlit.app/",
+            use_container_width=True
+        )
+
     st.subheader("Technical resources")
 
     st.link_button(
@@ -477,6 +506,13 @@ elif page == "Open Source":
     st.title("Open Source Engineering")
 
     repositories = [
+        (
+            "Supply Chain Intelligence Copilot",
+            "Governed supply chain decision intelligence "
+            "with MCP, LangGraph, Ollama and MLflow.",
+            "https://github.com/amising6/fde-supply-chain-intelligence"
+        ),
+
         (
             "Databricks AI Engineering Labs",
             "Reproducible AI and data quality engineering labs.",
