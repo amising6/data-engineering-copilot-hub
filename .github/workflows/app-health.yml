@@ -1,0 +1,16 @@
+name: Streamlit App Health Check
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check application
+        run: |
+          curl --fail --location \
+            --retry 3 --max-time 60 \
+            https://de-copilot-studio.streamlit.app/
