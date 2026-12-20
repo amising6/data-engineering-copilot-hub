@@ -9,8 +9,9 @@ jobs:
   health-check:
     runs-on: ubuntu-latest
     steps:
-      - name: Check application
+      - name: Check Streamlit health
         run: |
-          curl --fail --location \
+          curl --fail --silent --show-error \
+            --location --max-redirs 5 \
             --retry 3 --max-time 60 \
-            https://de-copilot-studio.streamlit.app/
+            https://de-copilot-studio.streamlit.app/_stcore/health
