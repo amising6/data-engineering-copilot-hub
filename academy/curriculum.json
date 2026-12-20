@@ -1,0 +1,14 @@
+[
+{"week":1,"topic":"The FDE role","goal":"Translate customer needs into measurable engineering outcomes.","exercise":"Write a one-page customer problem statement and acceptance criteria.","question":"How would you scope an ambiguous enterprise AI request?"},
+{"week":2,"topic":"Python engineering","goal":"Functions, types, exceptions and testing.","exercise":"Build and test a CSV validation module.","question":"How do you make Python code reliable and maintainable?"},
+{"week":3,"topic":"FastAPI and integration","goal":"Typed APIs, validation and error handling.","exercise":"Expose the validator through a REST endpoint.","question":"How would you handle retries and idempotency?"},
+{"week":4,"topic":"System design","goal":"Scalability, queues, caching and failure isolation.","exercise":"Design a multi-tenant document ingestion service.","question":"How would you handle a tenfold increase in traffic?"},
+{"week":5,"topic":"Enterprise RAG","goal":"Chunking, embeddings, retrieval and citations.","exercise":"Build a document Q&A prototype with source citations.","question":"How would you diagnose poor retrieval quality?"},
+{"week":6,"topic":"AI agents","goal":"Tool calling, state and deterministic workflows.","exercise":"Implement an agent with a bounded tool set.","question":"When is a deterministic workflow preferable to an agent?"},
+{"week":7,"topic":"MCP","goal":"Tool schemas, integration and trust boundaries.","exercise":"Expose a read-only business data tool through MCP.","question":"How would you secure an MCP tool?"},
+{"week":8,"topic":"AI evaluation","goal":"Golden datasets, grounding and regression tests.","exercise":"Create an evaluation dataset and compare two retrieval settings.","question":"How would you measure answer quality?"},
+{"week":9,"topic":"Governance and security","goal":"Authorization, auditability and human approval.","exercise":"Add approval gates and audit events to a workflow.","question":"How do you prevent unauthorized agent actions?"},
+{"week":10,"topic":"Production deployment","goal":"Observability, latency, cost and rollback.","exercise":"Containerize an API and document its health checks.","question":"How would you respond to a production latency regression?"},
+{"week":11,"topic":"Customer problem solving","goal":"Discovery, trade-offs and stakeholder communication.","exercise":"Design a supply chain disruption response with human approval.","question":"How would you balance customer urgency and engineering risk?"},
+{"week":12,"topic":"Portfolio and mock interviews","goal":"Communicate architecture, evidence and trade-offs.","exercise":"Prepare a project walkthrough and mock interview.","question":"Describe a failure, what you measured and what you changed."}
+]

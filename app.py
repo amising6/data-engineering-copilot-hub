@@ -276,7 +276,7 @@ if page == "Home":
         with st.container(border=True):
             st.markdown("### 🎓 Learning Academy")
             st.write(
-                "A planned code-first learning experience "
+                "A code-first learning roadmap "
                 "for Python and AI engineering."
             )
             st.button(
@@ -413,35 +413,8 @@ elif page == "Engineering Labs":
 
 elif page == "Learning Academy":
 
-    st.title("AI Engineering Academy")
-
-    st.info(
-        "Planned initiative — learning content is not yet published."
-    )
-
-    st.write(
-        "A code-first learning experience designed to help "
-        "engineers progress from Python fundamentals to "
-        "building practical AI applications."
-    )
-
-    roadmap = [
-        ("01", "Python Engineering",
-         "Functions, classes, testing, debugging and APIs"),
-        ("02", "AI Foundations",
-         "LLMs, structured outputs, embeddings and Ollama"),
-        ("03", "Agentic AI",
-         "Tools, orchestration, memory and human approval"),
-        ("04", "Production AI Engineering",
-         "Evaluation, observability, governance and deployment"),
-        ("05", "Hands-on Projects",
-         "End-to-end applications and practical assessments")
-    ]
-
-    for number, title, description in roadmap:
-        with st.container(border=True):
-            st.markdown(f"### {number} — {title}")
-            st.write(description)
+    from academy import render
+    render()
 
 elif page == "Publications":
 
