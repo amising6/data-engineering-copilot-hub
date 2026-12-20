@@ -90,13 +90,15 @@
         "name": "AI Engineering Academy",
         "icon": "🎓",
         "category": "Learning Academy",
-        "status": "Planned",
-        "description": "A code-first learning platform covering Python, AI engineering, agentic systems and practical projects.",
+        "status": "Learning Roadmap",
+        "description": "A public FDE learning roadmap with practical exercises, published video, existing labs and interview practice.",
         "features": [
             "Python",
-            "Ollama",
-            "Hands-on projects",
-            "Assessments"
+            "System design",
+            "RAG",
+            "MCP",
+            "AI evaluation",
+            "Interview practice"
         ]
     }
 ]
